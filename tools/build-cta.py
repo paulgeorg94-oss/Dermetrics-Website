@@ -26,13 +26,13 @@ HOME = {'de': '/', 'en': '/en/index.html'}
 DATA = {
     'de': {'label': LBL['de'], 'title': LBL['de'], 'intro': 'Wählen Sie, wie Sie uns erreichen möchten.',
            'place': PLACE, 'hours': f"Sprechstunde: {sp['tag']} {sp['von']}–{sp['bis']} Uhr",
-           'phone_label': 'Telefon', 'wa_label': 'WhatsApp', 'od_label': 'OneDoc', 'od_text': 'Online-Termin buchen', 'form_label': 'Anfrageformular', 'form_text': 'Anfrage senden',
+           'phone_label': 'Telefon', 'wa_label': 'WhatsApp', 'od_label': 'OneDoc', 'od_text': 'Online-Termin buchen', 'fab_label': 'Termin buchen: Kontaktwege', 'fab_mail': 'E-Mail', 'fab_wa': 'WhatsApp', 'fab_od': 'Online-Termin (OneDoc)', 'form_label': 'Anfrageformular', 'form_text': 'Anfrage senden',
            'form_href': '/#contact-form', 'close': 'Schliessen', 'fallback': '/#termin'},
     'en': {'label': LBL['en'], 'title': LBL['en'], 'intro': 'Choose how you would like to reach us.',
            'place': PLACE, 'hours': f"Consultations: {'Monday' if sp['tag'] == 'Montag' else sp['tag']} {sp['von']}–{sp['bis']}",
-           'phone_label': 'Phone', 'wa_label': 'WhatsApp', 'od_label': 'OneDoc', 'od_text': 'Book online', 'form_label': 'Enquiry form', 'form_text': 'Send enquiry',
+           'phone_label': 'Phone', 'wa_label': 'WhatsApp', 'od_label': 'OneDoc', 'od_text': 'Book online', 'fab_label': 'Book an appointment: contact options', 'fab_mail': 'Email', 'fab_wa': 'WhatsApp', 'fab_od': 'Book online (OneDoc)', 'form_label': 'Enquiry form', 'form_text': 'Send enquiry',
            'form_href': '/en/index.html#contact-form', 'close': 'Close', 'fallback': '/en/index.html#termin'},
-    'phone': TEL, 'phone_href': TEL_HREF, 'wa': WA, 'wa_href': WA_HREF, 'od_href': OD_HREF,
+    'phone': TEL, 'phone_href': TEL_HREF, 'wa': WA, 'wa_href': WA_HREF, 'od_href': OD_HREF, 'mail': P['email_zuweisungen'],
 }
 
 def cta(lang, href, cls='', extra=''):
@@ -61,7 +61,7 @@ js = re.sub(r'/\* DATA-START \*/.*?/\* DATA-END \*/',
 open('assets/termin.js', 'w', encoding='utf-8').write(js)
 
 pages = [p for p in sorted(glob.glob('*.html') + glob.glob('*/*.html') + glob.glob('*/*/*.html'))
-         if not p.startswith(('src/', 'assets/', 'tools/', 'audit/', 'relaunch/'))]
+         if not p.startswith(('src/', 'assets/', 'tools/', 'audit/', 'relaunch/', 'embed/', 'en/embed/'))]   # Einbettung: eigene Buttons
 for p in pages:
     s = o = open(p, encoding='utf-8').read()
     lang = 'en' if p.startswith('en/') else 'de'

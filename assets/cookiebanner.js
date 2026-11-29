@@ -48,8 +48,8 @@
       locked: false,
       label: isEn ? "Statistics" : "Statistik",
       detail: isEn
-        ? "Audience measurement with Umami Cloud, without cookies: page views and clicks on phone, WhatsApp and the contact form are evaluated statistically. Active by default; switching it off stops the measurement in this browser."
-        : "Reichweitenmessung mit Umami Cloud, ohne Cookies: Seitenaufrufe sowie Klicks auf Telefon, WhatsApp und Kontaktformular werden statistisch ausgewertet. Standardmässig aktiv; Ausschalten beendet die Messung in diesem Browser."
+        ? "Audience measurement with Umami Cloud, without cookies: page views and clicks on phone, email, WhatsApp, OneDoc and the contact form are evaluated statistically. Active by default; switching it off stops the measurement in this browser."
+        : "Reichweitenmessung mit Umami Cloud, ohne Cookies: Seitenaufrufe sowie Klicks auf Telefon, E-Mail, WhatsApp, OneDoc und Kontaktformular werden statistisch ausgewertet. Standardmässig aktiv; Ausschalten beendet die Messung in diesem Browser."
     },
     {
       key: "marketing",
