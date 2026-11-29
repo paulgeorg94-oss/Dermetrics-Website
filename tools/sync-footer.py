@@ -7,6 +7,7 @@ P = json.load(open('data/praxis.json', encoding='utf-8'))
 NAME = P['praxisname']                       # Dermetrics – Dermatologie Clinic Selnau
 A = P['adresse']; ADDR = f"{A['strasse']}<br>{A['plz']} {A['ort']}"
 TEL = f'<a href="tel:{P["telefon_e164"]}" data-umami-event="Telefon-Klick">{P["telefon"]}</a>'  # Klick-Ziel für Umami
+MAIL = f'<a href="mailto:{P["email_zuweisungen"]}">{P["email_zuweisungen"]}</a>'   # Zuweisungen und Anfragen
 GOOGLE = {'de': 'Dermetrics auf Google Maps', 'en': 'Dermetrics on Google Maps'}
 pages = [p for p in sorted(glob.glob('*.html') + glob.glob('*/*.html') + glob.glob('*/*/*.html'))
          if not p.startswith(('src/', 'assets/', 'tools/', 'audit/'))]
@@ -20,6 +21,8 @@ for p in pages:
         f = f.replace('Brandschenkestrasse 45<br>8002 Zurich', ADDR)
         if P['google_profil'] not in f:
             f = f.replace(f'<p>{TEL}</p>', f'<p>{TEL}</p>\n      <p>{glink}</p>', 1)
+        if MAIL not in f:
+            f = f.replace(f'<p>{TEL}</p>', f'<p>{TEL}</p>\n      <p>{MAIL}</p>', 1)
         s = s[:m.start()] + f + s[m.end():]
     m = re.search(r'<div class="footer">.*?</div>', s, re.S)
     if m and 'class="practice"' in m.group(0):
@@ -28,5 +31,7 @@ for p in pages:
         if P['google_profil'] not in f:
             line = f'<p>{P["standortname"]}, {A["strasse"]}, {A["plz"]} {A["ort"]} · {TEL} · {glink}</p>'
             f = f.replace(f'<p class="practice">{NAME}</p>', f'<p class="practice">{NAME}</p>\n<p>{line[3:-4]}</p>', 1)
+        if MAIL not in f:
+            f = f.replace(f' · {TEL} · ', f' · {TEL} · {MAIL} · ', 1)
         s = s[:m.start()] + f + s[m.end():]
     if s != o: open(p, 'w', encoding='utf-8').write(s); print('footer', p)

@@ -15,7 +15,7 @@ from urllib.parse import quote
 
 P = json.load(open('data/praxis.json', encoding='utf-8'))
 A = P['adresse']; sp = P['sprechstunde_selnau']
-WA = P['whatsapp_link']; TEL = P['telefon']; TEL_HREF = 'tel:' + P['telefon_e164']
+WA = P['whatsapp_link']; MAIL = P['email_zuweisungen']; TEL = P['telefon']; TEL_HREF = 'tel:' + P['telefon_e164']
 QUELLE = 'einbettung'   # Umami-Ereigniseigenschaft: Klicks aus der Einbettung unterscheidbar
 UMAMI = ('<script defer src="https://cloud.umami.is/script.js" '
          'data-website-id="379f257d-7bdf-4475-9bf1-cfd267e8cfac" '
@@ -34,7 +34,7 @@ T = {
    cta='Termin per WhatsApp anfragen',
    h='Termin per WhatsApp vereinbaren',
    p=f"Sprechstunde in der {P['standortname']}, {A['strasse']}, {A['plz']} {A['ort']}: {sp['tag']} {sp['von']}–{sp['bis']} Uhr.",
-   tel='Oder telefonisch:',
+   tel='Oder per Telefon bzw. E-Mail:',
    foot=('Pre-Check und Terminvereinbarung von Dermetrics. Ihre Antworten im Pre-Check bleiben in Ihrem Browser '
          'und werden nicht übermittelt. Aufrufe und Klicks zählen wir ohne Cookies mit Umami.'),
    privacy='Datenschutz', privacy_href='https://dermetrics.ch/impressum.html#umami',
@@ -47,7 +47,7 @@ T = {
    cta='Request an appointment via WhatsApp',
    h='Book an appointment via WhatsApp',
    p=f"Consultations at {P['standortname']}, {A['strasse']}, {A['plz']} {A['ort']}: Monday {sp['von']}–{sp['bis']}.",
-   tel='Or by phone:',
+   tel='Or by phone or email:',
    foot=('Pre-Check and appointment booking by Dermetrics. Your Pre-Check answers stay in your browser '
          'and are not transmitted. We count page views and clicks without cookies using Umami.'),
    privacy='Privacy', privacy_href='https://dermetrics.ch/en/legal.html#umami',
@@ -106,7 +106,7 @@ for lang, t in T.items():
     <h2>{t["h"]}</h2>
     <p>{t["p"]}</p>
     {wa_link(t, t["cta"])}
-    <p class="embed-tel">{t["tel"]} <a href="{TEL_HREF}" data-umami-event="Telefon-Klick" data-umami-event-quelle="{QUELLE}">{TEL}</a></p>
+    <p class="embed-tel">{t["tel"]} <a href="{TEL_HREF}" data-umami-event="Telefon-Klick" data-umami-event-quelle="{QUELLE}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
     <p class="embed-foot">{t["foot"]} <a href="{t["privacy_href"]}" target="_blank" rel="noopener">{t["privacy"]}</a> · <a href="{t["home_href"]}" target="_blank" rel="noopener">{t["home"]}</a></p>
   </div>
 </section>''')
