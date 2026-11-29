@@ -20,6 +20,8 @@ body.embed { padding-top: 0; background: var(--ivory); margin: 0; }
 .embed .embed-termin { border-top: 1px solid var(--line); padding: 28px 0 8px; }
 .embed .embed-termin h2 { margin: 0 0 8px; }
 .embed .embed-termin p { margin: 0 0 16px; color: var(--muted); }
+.embed .embed-cta, .embed .embed-btns { display: inline-flex; flex-wrap: wrap; gap: 12px; }
+.embed .embed-cta[hidden] { display: none; }
 .embed .embed-termin .embed-tel { margin: 14px 0 0; font-size: 14px; }
 .embed .embed-foot { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); margin: 24px 0 0; padding: 14px 0 8px; }
 .embed .embed-foot a { color: var(--aubergine-mid); }
@@ -76,7 +78,7 @@ body.embed { padding-top: 0; background: var(--ivory); margin: 0; }
 </div>
 
 <div class="pc-actions">
-<a class="btn btn-primary" id="pcCta" href="https://wa.me/41432345555?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Dermetrics%20at%20Clinic%20Selnau." target="_blank" rel="noopener" data-umami-event="WhatsApp-Klick" data-umami-event-quelle="einbettung">Request an appointment via WhatsApp</a>
+<span class="embed-cta" id="pcCta"><a class="btn btn-primary" href="https://wa.me/41432345555?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Dermetrics%20at%20Clinic%20Selnau." target="_blank" rel="noopener" data-umami-event="WhatsApp-Klick" data-umami-event-quelle="einbettung">Request an appointment via WhatsApp</a><a class="btn btn-secondary" href="https://www.onedoc.ch/de/medizinische-praxis/zurich/ebgih/dermetrics-clinic-selnau" target="_blank" rel="noopener" data-umami-event="OneDoc-Klick" data-umami-event-quelle="einbettung">Book online via OneDoc</a></span>
 <button type="button" class="btn btn-secondary" id="pcRestart">Start again</button>
 </div>
 </div>
@@ -108,9 +110,9 @@ body.embed { padding-top: 0; background: var(--ivory); margin: 0; }
 </section>
 <section class="embed-termin" id="termin">
   <div class="wrap">
-    <h2>Book an appointment via WhatsApp</h2>
+    <h2>Book an appointment via WhatsApp or online</h2>
     <p>Consultations at Clinic Selnau, Brandschenkestrasse 45, 8002 Zürich: Monday 10:00–18:00.</p>
-    <a class="btn btn-primary" href="https://wa.me/41432345555?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Dermetrics%20at%20Clinic%20Selnau." target="_blank" rel="noopener" data-umami-event="WhatsApp-Klick" data-umami-event-quelle="einbettung">Request an appointment via WhatsApp</a>
+    <div class="embed-btns"><a class="btn btn-primary" href="https://wa.me/41432345555?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Dermetrics%20at%20Clinic%20Selnau." target="_blank" rel="noopener" data-umami-event="WhatsApp-Klick" data-umami-event-quelle="einbettung">Request an appointment via WhatsApp</a><a class="btn btn-secondary" href="https://www.onedoc.ch/de/medizinische-praxis/zurich/ebgih/dermetrics-clinic-selnau" target="_blank" rel="noopener" data-umami-event="OneDoc-Klick" data-umami-event-quelle="einbettung">Book online via OneDoc</a></div>
     <p class="embed-tel">Or by phone or email: <a href="tel:+41432345555" data-umami-event="Telefon-Klick" data-umami-event-quelle="einbettung">+41 43 234 55 55</a> · <a href="mailto:clinicselnau@hin.ch">clinicselnau@hin.ch</a></p>
     <p class="embed-foot">Pre-Check and appointment booking by Dermetrics. Your Pre-Check answers stay in your browser and are not transmitted. We count page views and clicks without cookies using Umami. <a href="https://dermetrics.ch/en/legal.html#umami" target="_blank" rel="noopener">Privacy</a> · <a href="https://dermetrics.ch/en/index.html" target="_blank" rel="noopener">dermetrics.ch</a></p>
   </div>

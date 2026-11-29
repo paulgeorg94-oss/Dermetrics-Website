@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   /* DATA-START */
-  var D = {"de": {"label": "Termin buchen", "title": "Termin buchen", "intro": "Wählen Sie, wie Sie uns erreichen möchten.", "place": "Clinic Selnau, Brandschenkestrasse 45, 8002 Zürich", "hours": "Sprechstunde: Montag 10:00–18:00 Uhr", "phone_label": "Telefon", "wa_label": "WhatsApp", "form_label": "Anfrageformular", "form_text": "Anfrage senden", "form_href": "/#contact-form", "close": "Schliessen", "fallback": "/#termin"}, "en": {"label": "Book appointment", "title": "Book appointment", "intro": "Choose how you would like to reach us.", "place": "Clinic Selnau, Brandschenkestrasse 45, 8002 Zürich", "hours": "Consultations: Monday 10:00–18:00", "phone_label": "Phone", "wa_label": "WhatsApp", "form_label": "Enquiry form", "form_text": "Send enquiry", "form_href": "/en/index.html#contact-form", "close": "Close", "fallback": "/en/index.html#termin"}, "phone": "+41 43 234 55 55", "phone_href": "tel:+41432345555", "wa": "+41 43 234 55 55", "wa_href": "https://wa.me/41432345555"};
+  var D = {"de": {"label": "Termin buchen", "title": "Termin buchen", "intro": "Wählen Sie, wie Sie uns erreichen möchten.", "place": "Clinic Selnau, Brandschenkestrasse 45, 8002 Zürich", "hours": "Sprechstunde: Montag 10:00–18:00 Uhr", "phone_label": "Telefon", "wa_label": "WhatsApp", "od_label": "OneDoc", "od_text": "Online-Termin buchen", "form_label": "Anfrageformular", "form_text": "Anfrage senden", "form_href": "/#contact-form", "close": "Schliessen", "fallback": "/#termin"}, "en": {"label": "Book appointment", "title": "Book appointment", "intro": "Choose how you would like to reach us.", "place": "Clinic Selnau, Brandschenkestrasse 45, 8002 Zürich", "hours": "Consultations: Monday 10:00–18:00", "phone_label": "Phone", "wa_label": "WhatsApp", "od_label": "OneDoc", "od_text": "Book online", "form_label": "Enquiry form", "form_text": "Send enquiry", "form_href": "/en/index.html#contact-form", "close": "Close", "fallback": "/en/index.html#termin"}, "phone": "+41 43 234 55 55", "phone_href": "tel:+41432345555", "wa": "+41 43 234 55 55", "wa_href": "https://wa.me/41432345555", "od_href": "https://www.onedoc.ch/de/medizinische-praxis/zurich/ebgih/dermetrics-clinic-selnau"};
   /* DATA-END */
 
   var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
@@ -64,6 +64,7 @@
   var ways = el("div", { "class": "dm-termin-ways" });
   ways.appendChild(way(D.phone_href, T.phone_label, D.phone, false, "Telefon-Klick"));
   ways.appendChild(way(D.wa_href, T.wa_label, D.wa, true, "WhatsApp-Klick"));
+  if (D.od_href) ways.appendChild(way(D.od_href, T.od_label, T.od_text, true, "OneDoc-Klick")); // Online-Termin (OneDoc)
   var form = way(T.form_href, T.form_label, T.form_text);
   ways.appendChild(form);
   inner.appendChild(ways);

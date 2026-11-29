@@ -16,6 +16,9 @@ P = json.load(open('data/praxis.json', encoding='utf-8'))
 A = P['adresse']; sp = P['sprechstunde_selnau']
 TEL, TEL_HREF = P['telefon'], 'tel:' + P['telefon_e164']
 WA, WA_HREF = P['whatsapp'], P['whatsapp_link']
+OD_HREF = P['onedoc_praxis']   # Online-Terminbuchung (OneDoc)
+OD_A = {'de': f'<a href="{OD_HREF}" target="_blank" rel="noopener" data-umami-event="OneDoc-Klick">OneDoc</a>',
+        'en': f'<a href="{OD_HREF}" target="_blank" rel="noopener" data-umami-event="OneDoc-Klick">OneDoc</a>'}
 PLACE = f"{P['standortname']}, {A['strasse']}, {A['plz']} {A['ort']}"
 LBL = {'de': 'Termin buchen', 'en': 'Book appointment'}
 HOME = {'de': '/', 'en': '/en/index.html'}
@@ -23,13 +26,13 @@ HOME = {'de': '/', 'en': '/en/index.html'}
 DATA = {
     'de': {'label': LBL['de'], 'title': LBL['de'], 'intro': 'Wählen Sie, wie Sie uns erreichen möchten.',
            'place': PLACE, 'hours': f"Sprechstunde: {sp['tag']} {sp['von']}–{sp['bis']} Uhr",
-           'phone_label': 'Telefon', 'wa_label': 'WhatsApp', 'form_label': 'Anfrageformular', 'form_text': 'Anfrage senden',
+           'phone_label': 'Telefon', 'wa_label': 'WhatsApp', 'od_label': 'OneDoc', 'od_text': 'Online-Termin buchen', 'form_label': 'Anfrageformular', 'form_text': 'Anfrage senden',
            'form_href': '/#contact-form', 'close': 'Schliessen', 'fallback': '/#termin'},
     'en': {'label': LBL['en'], 'title': LBL['en'], 'intro': 'Choose how you would like to reach us.',
            'place': PLACE, 'hours': f"Consultations: {'Monday' if sp['tag'] == 'Montag' else sp['tag']} {sp['von']}–{sp['bis']}",
-           'phone_label': 'Phone', 'wa_label': 'WhatsApp', 'form_label': 'Enquiry form', 'form_text': 'Send enquiry',
+           'phone_label': 'Phone', 'wa_label': 'WhatsApp', 'od_label': 'OneDoc', 'od_text': 'Book online', 'form_label': 'Enquiry form', 'form_text': 'Send enquiry',
            'form_href': '/en/index.html#contact-form', 'close': 'Close', 'fallback': '/en/index.html#termin'},
-    'phone': TEL, 'phone_href': TEL_HREF, 'wa': WA, 'wa_href': WA_HREF,
+    'phone': TEL, 'phone_href': TEL_HREF, 'wa': WA, 'wa_href': WA_HREF, 'od_href': OD_HREF,
 }
 
 def cta(lang, href, cls='', extra=''):
@@ -45,6 +48,7 @@ def panel(lang):
             f'      <div class="termin-ways">\n'
             f'        <a class="termin-way" href="{TEL_HREF}" data-umami-event="Telefon-Klick"><span>{t["phone_label"]}</span><strong>{TEL}</strong></a>\n'
             f'        <a class="termin-way" href="{WA_HREF}" target="_blank" rel="noopener" data-umami-event="WhatsApp-Klick"><span>{t["wa_label"]}</span><strong>{WA}</strong></a>\n'
+            f'        <a class="termin-way" href="{OD_HREF}" target="_blank" rel="noopener" data-umami-event="OneDoc-Klick"><span>{t["od_label"]}</span><strong>{t["od_text"]}</strong></a>\n'
             f'        <a class="termin-way" href="{form}"><span>{t["form_label"]}</span><strong>{t["form_text"]}</strong></a>\n'
             f'      </div>\n'
             f'    </div>\n'
@@ -76,6 +80,9 @@ for p in pages:
     s = re.sub(r'<a class="wa-btn" href="https://wa\.me/[^"]*"[^>]*>.*?</a>', cta(lang, target, 'wa-btn'), s, flags=re.S)
     s = s.replace('<span>WhatsApp ' + WA + '</span></p>',
                   '<span>' + ('Telefon, WhatsApp oder Anfrageformular' if lang == 'de' else 'Phone, WhatsApp or enquiry form') + '</span></p>')
+    # Termin-Kasten auf Unterseiten: OneDoc neben WhatsApp
+    s = re.sub(r'(data-umami-event="WhatsApp-Klick">WhatsApp</a>) oder Anfrageformular</span>', r'\1, ' + OD_A['de'].replace('\\', '\\\\') + ' oder Anfrageformular</span>', s)
+    s = re.sub(r'(data-umami-event="WhatsApp-Klick">WhatsApp</a>) or enquiry form</span>', r'\1, ' + OD_A['en'].replace('\\', '\\\\') + ' or enquiry form</span>', s)
     # Termin-Panel auf den Startseiten
     if is_home:
         s = re.sub(r'<!-- termin-panel:start -->.*?<!-- termin-panel:end -->', panel(lang), s, flags=re.S)

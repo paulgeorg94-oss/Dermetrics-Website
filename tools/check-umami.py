@@ -3,7 +3,7 @@
 - Umami-Skript im <head> (genau einmal, mit Website-ID)
 - CSP: script-src enthält https://cloud.umami.is, connect-src https://gateway.umami.is
   (Zieladresse laut cloud.umami.is/script.js, Stand 24.11.2026)
-- jeder tel:- und WhatsApp-Link trägt data-umami-event
+- jeder tel:-, WhatsApp- und OneDoc-Praxis-Link trägt data-umami-event
 Aufruf aus dem Repo-Wurzelverzeichnis: python3 tools/check-umami.py"""
 import glob, re, sys
 ID = '379f257d-7bdf-4475-9bf1-cfd267e8cfac'
@@ -28,5 +28,6 @@ for p in pages:
         h = h.group(1).lower()
         if h.startswith('tel:') and 'data-umami-event="Telefon-Klick"' not in a: err(p, 'tel-Link ohne Event: ' + a[:80])
         if ('wa.me' in h or 'whatsapp' in h) and 'data-umami-event="WhatsApp-Klick"' not in a: err(p, 'WhatsApp-Link ohne Event: ' + a[:80])
+        if 'onedoc.ch/de/medizinische-praxis' in h and 'data-umami-event="OneDoc-Klick"' not in a: err(p, 'OneDoc-Link ohne Event: ' + a[:80])
 print(f'{len(pages)} Seiten geprüft, {bad} Fehler')
 sys.exit(1 if bad else 0)

@@ -5,6 +5,7 @@ Regeln (Abweichung = Exit 1):
 - Jeder Link/Button, dessen Text «Termin», «appointment» oder «book» enthält oder der data-cta="termin" trägt,
   muss data-cta="termin" haben, auf …#termin zeigen und «Termin buchen» (DE) bzw. «Book appointment» (EN)
   heissen. Bei ganzen Kacheln genügt es, wenn der Text damit endet.
+- Ausnahme: Links zu OneDoc (Online-Terminbuchung) führen direkt zur Buchung.
 - Buttons (Klasse btn/cta) auf den Pre-Check heissen «Hautkrebs-Pre-Check starten» / «Start skin cancer pre-check».
 Aufruf: python3 tools/check-cta.py
 """
@@ -27,6 +28,8 @@ for p in pages:
         href = (re.search(r'href="([^"]*)"', attrs) or [None, ''])[1]
         cls = (re.search(r'class="([^"]*)"', attrs) or [None, ''])[1]
         is_cta = 'data-cta="termin"' in attrs
+        if 'onedoc.ch/' in href and not is_cta:
+            continue   # Online-Terminbuchung über OneDoc: bewusst direkter Link, kein Termin-Fenster
         if is_cta or re.search(r'\btermin|appointment|\bbook\b', text, re.I):
             errs = []
             if not is_cta: errs.append('ohne data-cta="termin"')
